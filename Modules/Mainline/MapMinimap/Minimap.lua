@@ -1,7 +1,10 @@
 local Minimap = mUI:NewModule("mUI.MapMinimap.Minimap")
 
 function Minimap:OnInitialize()
-    MinimapCluster.BorderTop:Hide()
+    -- removed in newer clients
+    if MinimapCluster.BorderTop then
+        MinimapCluster.BorderTop:Hide()
+    end
 end
 
 function Minimap:OnEnable()
