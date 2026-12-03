@@ -280,14 +280,14 @@ function Theme:Collections()
         mUI:Skin(ToyBox)
         mUI:Skin(ToyBox.iconsFrame)
         mUI:Skin(ToyBox.iconsFrame.NineSlice)
-        mUI:Skin({ToyBox.searchBox.Left, ToyBox.searchBox.Middle, ToyBox.searchBox.Right, ToyBox.progressBar.border}, true)
+        mUI:Skin({ToyBox.searchBox.Left, ToyBox.searchBox.Middle, ToyBox.searchBox.Right, ToyBox.progressBar and ToyBox.progressBar.border}, true)
 
         -- Heirlooms Journal
         mUI:Skin(HeirloomsJournal)
         mUI:Skin(HeirloomsJournal.iconsFrame)
         mUI:Skin(HeirloomsJournal.iconsFrame.NineSlice)
         mUI:Skin({HeirloomsJournalSearchBox.Left, HeirloomsJournalSearchBox.Middle, HeirloomsJournalSearchBox.Right,
-                  HeirloomsJournal.progressBar.border}, true)
+                  HeirloomsJournal.progressBar and HeirloomsJournal.progressBar.border}, true)
 
         -- Pet Journal
         mUI:Skin(PetJournalLeftInset)
@@ -319,7 +319,7 @@ function Theme:Collections()
         mUI:Skin({WardrobeCollectionFrameScrollFrameScrollBarBottom, WardrobeCollectionFrameScrollFrameScrollBarMiddle,
                   WardrobeCollectionFrameScrollFrameScrollBarTop, WardrobeCollectionFrameScrollFrameScrollBarThumbTexture,
                   WardrobeCollectionFrameSearchBox.Left, WardrobeCollectionFrameSearchBox.Middle, WardrobeCollectionFrameSearchBox.Right,
-                  WardrobeCollectionFrame.progressBar.border}, true)
+                  WardrobeCollectionFrame.progressBar and WardrobeCollectionFrame.progressBar.border}, true)
 
         -- Campsites
         mUI:Skin(WarbandSceneJournal)
@@ -578,16 +578,12 @@ function Theme:ProfessionsBook()
         mUI:Skin(ProfessionsBookFrame.NineSlice)
         mUI:Skin(ProfessionsBookFrameInset)
         mUI:Skin(ProfessionsBookFrameInset.NineSlice)
-        mUI:Skin({PrimaryProfession1SpellButtonTopNameFrame, PrimaryProfession2SpellButtonTopNameFrame, PrimaryProfession1SpellButtonBottomNameFrame,
-                  PrimaryProfession2SpellButtonBottomNameFrame, SecondaryProfession1SpellButtonLeftNameFrame,
-                  SecondaryProfession1SpellButtonRightNameFrame, SecondaryProfession2SpellButtonLeftNameFrame,
-                  SecondaryProfession2SpellButtonRightNameFrame, SecondaryProfession3SpellButtonLeftNameFrame,
-                  SecondaryProfession3SpellButtonRightNameFrame}, true)
-
         mUI:Skin({ProfessionsBookPage1, ProfessionsBookPage2}, true)
-        for i, v in pairs({PrimaryProfession1.missingText, PrimaryProfession2.missingText, SecondaryProfession1Missing,
-                           SecondaryProfession1.missingText, SecondaryProfession2Missing, SecondaryProfession2.missingText,
-                           SecondaryProfession3Missing, SecondaryProfession3.missingText}) do
+        local content = ProfessionsBookFrame.ProfessionsContentFrame
+        for _, v in pairs({content.PrimaryProfession1.missingText, content.PrimaryProfession2.missingText, content.SecondaryProfession1.missingHeader,
+                           content.SecondaryProfession1.missingText, content.SecondaryProfession2.missingHeader,
+                           content.SecondaryProfession2.missingText, content.SecondaryProfession3.missingHeader,
+                           content.SecondaryProfession3.missingText}) do
             v:SetVertexColor(0.8, 0.8, 0.8)
         end
     end
