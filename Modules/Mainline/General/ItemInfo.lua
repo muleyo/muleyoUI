@@ -1043,8 +1043,8 @@ function ItemInfo:OnEnable()
             end)
         end
 
-        if not ItemInfo:IsHooked("InspectPaperDollFrame_SetLevel") then
-            ItemInfo:SecureHook("InspectPaperDollFrame_SetLevel", function()
+        if not ItemInfo:IsHooked(InspectPaperDollFrame, "SetLevel") then
+            ItemInfo:SecureHook(InspectPaperDollFrame, "SetLevel", function()
                 if not InspectFrame.unit then
                     return
                 end
@@ -1066,8 +1066,8 @@ function ItemInfo:OnEnable()
                     end)
                 end
 
-                if not ItemInfo:IsHooked("InspectPaperDollFrame_SetLevel") then
-                    ItemInfo:SecureHook("InspectPaperDollFrame_SetLevel", function()
+                if not ItemInfo:IsHooked(InspectPaperDollFrame, "SetLevel") then
+                    ItemInfo:SecureHook(InspectPaperDollFrame, "SetLevel", function()
                         if not InspectFrame.unit then
                             return
                         end
